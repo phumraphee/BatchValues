@@ -73,7 +73,7 @@
 
 .batch-values .bv-status { padding: .1em .6em; border-radius: 1em; font-size: .85em; background: #eee; white-space: nowrap; }
 .batch-values .bv-status-running { background: #e3f0ff; color: #1a4f8b; }
-.batch-values .bv-status-completed { background: #dfeedd; color: #2e6b2a; }
+.batch-values .bv-status-completed, .batch-values .bv-status-done { background: #dfeedd; color: #2e6b2a; }
 .batch-values .bv-status-completed_with_errors, .batch-values .bv-status-stopped { background: #fff3cd; color: #8a6d00; }
 .batch-values .bv-status-failed { background: #fbe3e3; color: #a91919; }
 

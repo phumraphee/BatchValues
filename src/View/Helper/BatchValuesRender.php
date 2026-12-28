@@ -1698,6 +1698,7 @@ class BatchValuesRender extends AbstractHelper
         $labels = [
             'running' => 'Running', // @translate
             'completed' => 'Completed', // @translate
+            'done' => 'Completed', // a save on the resource's own form (FORM_EDIT) is finished as 'done'
             'completed_with_errors' => 'Completed with errors', // @translate
             'stopped' => 'Stopped', // @translate
             'failed' => 'Failed', // @translate

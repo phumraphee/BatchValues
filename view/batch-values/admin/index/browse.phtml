@@ -46,7 +46,8 @@ $this->htmlElement('body')->appendAttribute('class', 'batch-values bv-log-page')
             </td>
             <td><?php echo $escape($set['property_label'] ?: ''); ?> <div class="bv-muted"><?php echo $escape($set['property_term']); ?></div></td>
             <?php $showUrl = function ($outcome) use ($set) { return $this->url('admin/batch-values', ['action' => 'show', 'id' => $set['id']], ['query' => ['outcome' => $outcome]]); }; ?>
-            <td><?php echo $this->hyperlink((int) $set['total'] . ' ' . mb_strtolower($translate(\BatchValues\Stdlib\Planner::RESOURCE_TYPES[$set['resource_type'] ?: 'items'][0] ?? 'Items')), $showUrl('all'), ['class' => 'bv-muted-link']); ?></td>
+            <?php $one = ['items' => 'item', 'item_sets' => 'item set', 'media' => 'media']; // @translate ?>
+            <td><?php echo $this->hyperlink((int) $set['total'] . ' ' . ((int) $set['total'] === 1 ? $translate($one[$set['resource_type'] ?: 'items'] ?? 'item') : mb_strtolower($translate(\BatchValues\Stdlib\Planner::RESOURCE_TYPES[$set['resource_type'] ?: 'items'][0] ?? 'Items'))), $showUrl('all'), ['class' => 'bv-muted-link']); ?></td>
             <td>
                 <div><?php echo $set['changed'] ? $this->hyperlink(sprintf($translate('%d changed'), $set['changed']), $showUrl('effective'), ['class' => 'bv-changed']) : '<span class="bv-muted">' . sprintf($translate('%d changed'), 0) . '</span>'; ?></div>
                 <?php if ($set['skipped']): ?><div><?php echo $this->hyperlink(sprintf($translate('%d skipped'), $set['skipped']), $showUrl('skipped'), ['class' => 'bv-muted-link']); ?></div><?php endif; ?>

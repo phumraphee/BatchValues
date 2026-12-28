@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.1.8 — 2026-12-25
+
+Works with Omeka S 4.3 as well as 4.x before it.
+
+- "Move or copy this value" on the edit form: Omeka 4.3 has no "More
+  actions" menu, so the icon stands in the value's row of icons.
+- The list of fields to move to shows the label alone (4.3 adds the term).
+- Pages split from a PDF, and deleted media put back, are ordered from a
+  freshly read list of the item's media: Omeka 4.3 refuses media it does
+  not find there.
+
+## 1.1.7 — 2026-12-09
+
+- The log shows one word for a finished run: a save on the resource's own form was listed as a grey "done", every
+  other finished run as a green "Completed". Both are "Completed" now. A run of one resource says "1 item", not
+  "1 items". No database change.
+
 ## 1.1.6 — 2026-11-17
 
 - Reviewers may use Batch Values, as Omeka's own batch edit lets them ("batch-edit-all"). Every change is still

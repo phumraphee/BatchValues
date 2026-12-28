@@ -55,6 +55,14 @@ class MediaTools
         if (!$content['o:media']) {
             return;
         }
+        // Omeka 4.3 takes only media it finds in the item's own list. A list
+        // read before this run made new media does not have them: read it again.
+        $item = $this->services->get('Omeka\EntityManager')->find(Item::class, $itemId);
+        $list = $item ? $item->getMedia() : null;
+        if ($list instanceof \Doctrine\ORM\PersistentCollection && $list->isInitialized() && !$list->isDirty()) {
+            $list->setInitialized(false);
+            $list->initialize();
+        }
         $this->services->get('Omeka\ApiManager')->update('items', $itemId, $content, [], $this->options(['isPartial' => true]));
     }
 

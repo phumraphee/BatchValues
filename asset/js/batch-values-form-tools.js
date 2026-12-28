@@ -417,10 +417,13 @@
                 var options = [];
                 $parent.find('li.selector-child').each(function () {
                     var $li = $(this);
-                    options.push({
-                        term: String($li.data('propertyTerm')),
-                        label: String($li.data('childSearch') || $li.find('.selectable').text())
-                    });
+                    var term = String($li.data('propertyTerm'));
+                    var label = String($li.data('childSearch') || $li.find('.selectable').text());
+                    // Omeka 4.3 puts the term after the label there.
+                    if (label.slice(-term.length - 1) === ' ' + term) {
+                        label = label.slice(0, -term.length - 1);
+                    }
+                    options.push({ term: term, label: label });
                 });
                 if (options.length) {
                     groups.push({ name: name, options: options });
@@ -782,20 +785,29 @@
                 $bar.find('.bv-field-move').attr('hidden', n < 1 ? true : null);
                 $bar.attr('hidden', n < 1 ? true : null);
             });
-            // One entry in the value's own "More actions" menu.
+            // One entry in the value's own "More actions" menu (Omeka up to 4.2).
             $properties.find('.values > .value').each(function () {
                 var $value = $(this);
-                var $menu = $value.children('.input-footer').find('.more-actions > ul').first();
-                if (!$menu.length || $menu.children('.bv-value-move-item').length) {
+                // Omeka 4.3 has no such menu: its entries are icons in the row
+                // itself, and ours stands there too, before the bin.
+                var $footer = $value.children('.input-footer');
+                var $menu = $footer.find('.more-actions > ul').first();
+                var $bin = $menu.length ? $() : $footer.find('.actions > li').has('.remove-value').first();
+                if ((!$menu.length && !$bin.length) || $footer.find('.bv-value-move-item').length) {
                     return;
                 }
                 // An icon in the row of icons Omeka puts there, not a line of
                 // text: the menu is a narrow column.
-                $menu.append($('<li class="bv-value-move-item"></li>').append(
+                var $entry = $('<li class="bv-value-move-item"></li>').append(
                     $('<a href="#" class="bv-value-move o-icon-external"></a>')
                         .attr('title', t('moveValue'))
                         .attr('aria-label', t('moveValue'))
-                ));
+                );
+                if ($menu.length) {
+                    $menu.append($entry);
+                } else {
+                    $bin.before($entry);
+                }
             });
         };
 
